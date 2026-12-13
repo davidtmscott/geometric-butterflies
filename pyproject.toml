@@ -7,7 +7,7 @@ name = "geometric-butterflies"
 version = "0.1.0"
 description = "Generate random minimalist geometric (low-poly line art) butterflies as SVG or PNG."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "David Scott" }]
 keywords = ["generative-art", "butterfly", "geometric", "svg", "line-art", "low-poly"]
