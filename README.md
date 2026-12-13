@@ -18,7 +18,7 @@ perfectly symmetric, and reproducible from a seed.
 
 ## Installation
 
-Requires Python 3.9+.
+Requires Python 3.11+.
 
 ```bash
 pip install git+https://github.com/davidtmscott/geometric-butterflies.git
