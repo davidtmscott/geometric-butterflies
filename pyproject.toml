@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geometric-butterflies"
+version = "0.1.0"
+description = "Generate random minimalist geometric (low-poly line art) butterflies as SVG or PNG."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "David Scott" }]
+keywords = ["generative-art", "butterfly", "geometric", "svg", "line-art", "low-poly"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = ["Pillow>=9.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/davidtmscott/geometric-butterflies"
+Issues = "https://github.com/davidtmscott/geometric-butterflies/issues"
+
+[project.scripts]
+geometric-butterflies = "geometric_butterflies.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
