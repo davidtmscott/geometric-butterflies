@@ -38,6 +38,19 @@ def test_style_options(tmp_path):
     assert 'stroke-width="6"' in svg
 
 
+def test_colour_options(tmp_path):
+    main(["--seed", "4", "-o", str(tmp_path), "-f", "svg", "--color", "#336699", "--background", "#fafafa"])
+    svg = next(tmp_path.glob("*.svg")).read_text()
+    assert 'stroke="#336699"' in svg
+    assert 'fill="#fafafa"' in svg
+
+
+def test_colour_options_png(tmp_path):
+    main(["--seed", "4", "-o", str(tmp_path), "--size", "50", "--background", "#ff0000"])
+    img = Image.open(next(tmp_path.glob("*.png")))
+    assert img.getpixel((0, 0)) == (255, 0, 0)
+
+
 @pytest.mark.parametrize(
     "argv",
     [["-n", "0"], ["--size", "0"], ["--grid", "0"], ["--antennae", "2"], ["--stroke-width", "0"],

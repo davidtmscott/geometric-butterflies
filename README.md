@@ -139,6 +139,8 @@ You can also run `python -m geometric_butterflies`. Run with `--help` to see eve
 | `--prefix`           | Filename prefix (default `butterfly`)                    |
 | `--size`             | Image width and height in pixels (default 800)           |
 | `--stroke-width`     | Line width in pixels (default 3)                         |
+| `--color`            | Line colour (default `#000000`)                          |
+| `--background`       | Background colour (default `#ffffff`)                    |
 | `--grid COLUMNS`     | Put all butterflies on one sheet                         |
 | `--antennae P`       | Probability of antennae, 0–1                             |
 | `--merge P`          | Probability of merging facets, 0–1 (higher means fewer lines) |
