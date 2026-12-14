@@ -18,6 +18,7 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
 ]
 dependencies = ["Pillow>=9.0"]
 
@@ -33,6 +34,9 @@ geometric-butterflies = "geometric_butterflies.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+geometric_butterflies = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
