@@ -36,6 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--prefix", default="butterfly", help="filename prefix (default: butterfly)")
     parser.add_argument("--size", type=int, default=800, help="image width and height in pixels")
     parser.add_argument("--stroke-width", type=float, default=3.0, help="line width in pixels")
+    parser.add_argument("--color", default="#000000", help="line colour (default: #000000)")
+    parser.add_argument(
+        "--background", default="#ffffff", help="background colour (default: #ffffff)"
+    )
     parser.add_argument(
         "--grid",
         type=int,
@@ -72,7 +76,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.merge is not None:
         overrides["edge_drop_probability"] = args.merge
     config = ButterflyConfig(**overrides)
-    options = RenderOptions(width=args.size, height=args.size, stroke_width=args.stroke_width)
+    options = RenderOptions(
+        width=args.size,
+        height=args.size,
+        stroke_width=args.stroke_width,
+        color=args.color,
+        background=args.background,
+    )
 
     master = random.Random(args.seed) if args.seed is not None else random.SystemRandom()
     butterflies = [generate_butterfly(master.randrange(2**32), config) for _ in range(args.count)]
